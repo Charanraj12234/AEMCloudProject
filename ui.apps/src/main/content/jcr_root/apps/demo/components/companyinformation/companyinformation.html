@@ -1,0 +1,166 @@
+<sly data-sly-use.company="com.adobe.aem.guides.demo.core.models.CompanyDetailsModel"/>
+
+<style>
+.company-info {
+    border-top: 5px solid var(--company-color);
+    padding: 24px;
+    margin: 20px 0;
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    color: #333333;
+}
+
+.company-info__title {
+    color: var(--company-color);
+    margin-bottom: 20px;
+}
+
+.company-info__details p {
+    margin: 10px 0;
+    color: #333333;
+}
+
+.company-info__details strong {
+    color: #222222;
+}
+
+.company-info__details a {
+    color: #0066cc;
+    text-decoration: none;
+}
+
+.company-info__details a:hover {
+    text-decoration: underline;
+}
+
+.company-info__employees {
+    margin-top: 25px;
+}
+
+.company-info__employees-title {
+    color: var(--company-color);
+    margin-bottom: 15px;
+}
+
+.company-info__employee {
+    margin-bottom: 15px;
+    padding: 15px;
+    border: 1px solid #dcdcdc;
+    border-radius: 8px;
+    background-color: #f8f9fa;
+    color: #333333;
+}
+
+.company-info__employee h4 {
+    margin-top: 0;
+    margin-bottom: 8px;
+    color: #222222;
+}
+
+.company-info__employee h5 {
+    margin-top: 10px;
+    margin-bottom: 8px;
+    color: #444444;
+}
+
+.company-info__employee ul {
+    margin-top: 8px;
+    padding-left: 20px;
+}
+
+.company-info__employee li {
+    margin-bottom: 4px;
+    color: #333333;
+}
+
+.company-info__count {
+    color: #333333;
+    font-weight: 600;
+    margin-top: 20px;
+}
+</style>
+
+<div class="company-info"
+     data-sly-test="${properties.companyName}"
+     style="--company-color:${properties.companyColor @ context='styleString'}">
+
+    <h2 class="company-info__title">
+        ${properties.companyName}
+    </h2>
+
+    <div class="company-info__details">
+
+        <p>
+            <strong>Employee Count:</strong>
+            ${properties.employeeCount}
+        </p>
+
+        <p>
+            <strong>Software Company:</strong>
+            ${properties.softwareCompany ? 'Yes' : 'No'}
+        </p>
+
+        <p>
+            <strong>Year Established:</strong>
+            ${properties.yearEstablished}
+        </p>
+
+        <p>
+            <strong>Company Path:</strong>
+            <a href="${properties.companyPath}"
+               target="_blank">
+                ${properties.companyPath}
+            </a>
+        </p>
+
+        <p>
+            <strong>Company Color:</strong>
+            ${properties.companyColor}
+        </p>
+
+        <p>
+            <strong>Valid Through:</strong>
+            ${'dd MMM yyyy' @ format=properties.validThrough}
+        </p>
+
+    </div>
+
+    <p class="company-info__count">
+        <strong>Employee Records Found:</strong>
+        ${company.employees.size}
+    </p>
+
+    <div class="company-info__employees"
+         data-sly-test="${company.employees}">
+
+        <h3 class="company-info__employees-title">
+            Employee Details
+        </h3>
+
+        <div data-sly-list.employee="${company.employees}">
+
+            <div class="company-info__employee">
+
+                <h4>
+                    ${employee.properties.employeeName}
+                </h4>
+
+                <p>
+                    <strong>Designation:</strong>
+                    ${employee.properties.designation}
+                </p>
+
+                <h5>Skills</h5>
+
+                <ul data-sly-list.skill="${employee.properties.skills}">
+                    <li>${skill}</li>
+                </ul>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

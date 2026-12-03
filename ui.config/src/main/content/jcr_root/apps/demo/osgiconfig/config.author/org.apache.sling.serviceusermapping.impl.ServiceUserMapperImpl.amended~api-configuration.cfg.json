@@ -1,0 +1,5 @@
+{
+  "user.mapping": [
+    "aem-guides-demo.core:api-configuration-service=[demo-api-configuration-service]"
+  ]
+}

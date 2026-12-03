@@ -1,0 +1,83 @@
+<!-- Load Sidebar Client Library -->
+<sly data-sly-use.clientlib="/libs/granite/sightly/templates/clientlib.html"
+     data-sly-call="${clientlib.css @ categories='demo.sidebar'}">
+</sly>
+
+<sly data-sly-use.sidebar="com.adobe.aem.guides.demo.core.models.SidebarModel">
+
+    <div class="sidebar-component">
+
+        <!-- Header Section -->
+        <header class="sidebar-header"
+                data-sly-test="${sidebar.headerEnabled}">
+
+            <a href="${sidebar.logoLink}">
+                <picture>
+                    <source media="(max-width: 767px)"
+                            srcset="${sidebar.logoMobileImage}"/>
+
+                    <img src="${sidebar.logoPath}"
+                         alt="Company Logo"
+                         class="sidebar-logo"/>
+                </picture>
+            </a>
+
+            <!-- Header Links -->
+            <nav class="header-links"
+                 data-sly-list.link="${sidebar.headerLinks}">
+
+                <div class="header-link-item">
+                    <img src="${link.image}"
+                         alt="${link.name}"
+                         class="header-link-image"/>
+
+                    <span>${link.name}</span>
+                </div>
+
+            </nav>
+
+        </header>
+
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar-navigation">
+
+            <ul data-sly-list.nav="${sidebar.sidebarNavigation}">
+
+                <li class="sidebar-navigation-item">
+
+                    <!-- Desktop Icon -->
+                    <img src="${nav.desktopIcon}"
+                         alt=""
+                         class="desktop-icon"/>
+
+                    <!-- Mobile Icon -->
+                    <img src="${nav.mobileIcon}"
+                         alt=""
+                         class="mobile-icon"/>
+
+                    <!-- Nested Navigation Links -->
+                    <ul class="sidebar-sub-navigation"
+                        data-sly-list.url="${nav.navigationUrls}">
+
+                        <li>
+                            <a href="${url.navigationUrl}">
+                                ${url.navigationName}
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </li>
+
+            </ul>
+
+        </aside>
+
+        <!-- Region -->
+        <div class="sidebar-region">
+            <p>Country: ${sidebar.country}</p>
+        </div>
+
+    </div>
+
+</sly>

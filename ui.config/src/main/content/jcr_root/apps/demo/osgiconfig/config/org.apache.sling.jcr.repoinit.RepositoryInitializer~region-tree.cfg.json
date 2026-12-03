@@ -1,0 +1,10 @@
+{
+  "scripts": [
+    "create service user demo-region-tree-service with path system/demo",
+    "create path (sling:Folder) /conf/region-tree",
+    "create path (sling:Folder) /conf/region-tree/actual",
+    "set ACL for demo-region-tree-service",
+    "  allow jcr:read,rep:write on /conf/region-tree",
+    "end"
+  ]
+}

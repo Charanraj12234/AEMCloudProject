@@ -1,0 +1,6 @@
+{
+  "scripts": [
+    "create service user demo-expiry-event-service with forced path system/cq:services/demo",
+    "set principal ACL for demo-expiry-event-service\n    allow jcr:read on /content\n    allow jcr:read on /var/workflow/models\n    allow jcr:all on /var/workflow/instances\nend"
+  ]
+}

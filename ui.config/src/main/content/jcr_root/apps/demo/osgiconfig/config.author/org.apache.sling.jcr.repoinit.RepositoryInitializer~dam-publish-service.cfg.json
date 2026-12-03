@@ -1,0 +1,6 @@
+{
+  "scripts": [
+    "create service user dam-publish-service with forced path system/cq:services/aem-guides-demo",
+    "set principal ACL for dam-publish-service\n    allow jcr:read on /content/dam\n    allow crx:replicate on /content/dam\nend"
+  ]
+}

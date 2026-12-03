@@ -1,0 +1,7 @@
+{
+  "scripts": [
+    "create service user demo-page-publish-scheduler-service with path system/demo",
+
+    "set ACL for demo-page-publish-scheduler-service\n    allow jcr:read on /content/mydemo\n    allow crx:replicate on /content/mydemo\nend"
+  ]
+}

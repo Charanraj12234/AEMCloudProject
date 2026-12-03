@@ -1,0 +1,98 @@
+.demo-table {
+    max-width: 900px;
+    margin: 32px auto;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(17, 24, 39, 0.06);
+    overflow: hidden;
+    font-family: inherit;
+}
+
+.demo-table__scroll {
+    overflow-x: auto;
+}
+
+.demo-table table {
+    width: 100%;
+    min-width: 560px;
+    border-collapse: collapse;
+    font-size: 15px;
+}
+
+.demo-table th {
+    padding: 14px 18px;
+    text-align: left;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #6b7280;
+    background: #f9fafb;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.demo-table td {
+    padding: 14px 18px;
+    color: #111827;
+    border-bottom: 1px solid #f3f4f6;
+    vertical-align: middle;
+}
+
+.demo-table tbody tr {
+    transition: background 0.15s ease;
+}
+
+.demo-table tbody tr:hover {
+    background: #f9fafb;
+}
+
+.demo-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.demo-table td:last-child {
+    white-space: nowrap;
+}
+
+.demo-table__edit,
+.demo-table__delete {
+    display: inline-block;
+    padding: 6px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+    text-decoration: none;
+    background: #ffffff;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.demo-table__edit {
+    margin-right: 8px;
+    color: #2563eb;
+    border: 1px solid #2563eb;
+}
+
+.demo-table__edit:hover {
+    color: #ffffff;
+    background: #2563eb;
+}
+
+.demo-table__delete {
+    color: #dc2626;
+    border: 1px solid #dc2626;
+}
+
+.demo-table__delete:hover {
+    color: #ffffff;
+    background: #dc2626;
+}
+
+.demo-table__empty {
+    margin: 0;
+    padding: 28px 18px;
+    text-align: center;
+    color: #6b7280;
+}

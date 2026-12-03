@@ -1,0 +1,5 @@
+{
+  "scripts": [
+    "create service user demo-api-configuration-service with path system/demo\nset ACL for demo-api-configuration-service\n  allow jcr:read,jcr:modifyProperties on /content/demo/us/en\nend"
+  ]
+}

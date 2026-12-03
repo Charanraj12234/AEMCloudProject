@@ -1,0 +1,199 @@
+.daily-updates {
+    width: 100%;
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 24px;
+    box-sizing: border-box;
+    color: #202020;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+/* Component heading and description */
+.daily-updates__header {
+    margin-bottom: 28px;
+}
+
+.daily-updates__header h2 {
+    margin: 0 0 10px;
+    font-size: 30px;
+    font-weight: 600;
+}
+
+.daily-updates__header-description {
+    color: #606060;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+/* Grid Layout */
+.daily-updates__cards--with-promo,
+.daily-updates__cards--without-promo,
+.daily-updates__cards {
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+    align-items: stretch;
+}
+
+/* Promo Card */
+.daily-updates__promo {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid #e5e5e5;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.daily-updates__promo img {
+    display: block;
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+}
+
+.daily-updates__promo h3 {
+    margin: 16px 16px 8px;
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.daily-updates__promo-description {
+    margin: 0 16px 16px;
+    color: #555555;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* Regular Card */
+.daily-updates__card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid #e5e5e5;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+/* Hidden Cards */
+.daily-updates__card--hidden {
+    display: none;
+}
+
+/* Card Image */
+.daily-updates__card img {
+    display: block;
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+}
+
+/* Category */
+.daily-updates__category {
+    margin: 16px 16px 4px;
+    color: #1683ff;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* Card Title */
+.daily-updates__card h3 {
+    margin: 4px 16px 8px;
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+/* Card Description */
+.daily-updates__description {
+    margin: 0 16px 12px;
+    color: #555555;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* Publish Date */
+.daily-updates__date {
+    margin: 8px 16px;
+    color: #777777;
+    font-size: 13px;
+}
+
+/* Read More Link */
+.daily-updates__card a {
+    margin: auto 16px 18px;
+    color: #1683ff;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.daily-updates__card a:hover {
+    text-decoration: underline;
+}
+
+/* Show More Button */
+.daily-updates__actions {
+    margin-top: 32px;
+    text-align: center;
+}
+
+.daily-updates__show-more {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 6px;
+    background: #1683ff;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.daily-updates__show-more:hover {
+    background: #0f6ad6;
+}
+
+/* Empty State */
+.daily-updates__empty {
+    color: #606060;
+    font-size: 14px;
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+
+    .daily-updates__cards--with-promo,
+    .daily-updates__cards--without-promo,
+    .daily-updates__cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+
+    .daily-updates {
+        margin: 24px auto;
+        padding: 0 16px;
+    }
+
+    .daily-updates__cards--with-promo,
+    .daily-updates__cards--without-promo,
+    .daily-updates__cards {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .daily-updates__promo img,
+    .daily-updates__card img {
+        height: 210px;
+    }
+
+    .daily-updates__header h2 {
+        font-size: 24px;
+    }
+}

@@ -1,0 +1,5 @@
+{
+  "scripts": [
+    "create service user demo-expiry-service with path system/demo\nset ACL for demo-expiry-service\n  allow jcr:read,crx:replicate on /content/demo\nend"
+  ]
+}
