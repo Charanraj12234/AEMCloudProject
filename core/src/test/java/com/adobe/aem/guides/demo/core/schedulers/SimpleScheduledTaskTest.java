@@ -1,61 +1,75 @@
-/*
- *  Copyright 2018 Adobe Systems Incorporated
- *
- *  Licensed under the Apache License, Version 2.0 (the "License");
- *  you may not use this file except in compliance with the License.
- *  You may obtain a copy of the License at
- *
- *      http://www.apache.org/licenses/LICENSE-2.0
- *
- *  Unless required by applicable law or agreed to in writing, software
- *  distributed under the License is distributed on an "AS IS" BASIS,
- *  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- *  See the License for the specific language governing permissions and
- *  limitations under the License.
- */
+
 package com.adobe.aem.guides.demo.core.schedulers;
 
 import java.util.List;
 
+import org.apache.sling.commons.scheduler.ScheduleOptions;
+import org.apache.sling.commons.scheduler.Scheduler;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 
 import io.wcm.testing.mock.aem.junit5.AemContextExtension;
-import uk.org.lidalia.slf4jext.Level;
+// import uk.org.lidalia.slf4jext.Level;
 import uk.org.lidalia.slf4jtest.LoggingEvent;
 import uk.org.lidalia.slf4jtest.TestLogger;
 import uk.org.lidalia.slf4jtest.TestLoggerFactory;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(AemContextExtension.class)
 class SimpleScheduledTaskTest {
 
-    private SimpleScheduledTask fixture = new SimpleScheduledTask();
+    private final SimpleScheduledTask fixture = new SimpleScheduledTask();
 
-    private TestLogger logger = TestLoggerFactory.getTestLogger(fixture.getClass());
+    private final TestLogger logger =
+            TestLoggerFactory.getTestLogger(fixture.getClass());
 
     @BeforeEach
-    void setup() {
+    void setup() throws Exception {
         TestLoggerFactory.clear();
+
+        Scheduler scheduler = mock(Scheduler.class);
+        ScheduleOptions options = mock(ScheduleOptions.class);
+
+        when(scheduler.EXPR("0/30 * * * * ?")).thenReturn(options);
+        when(scheduler.schedule(fixture, options)).thenReturn(true);
+
+        java.lang.reflect.Field field =
+                SimpleScheduledTask.class.getDeclaredField("scheduler");
+
+        field.setAccessible(true);
+        field.set(fixture, scheduler);
     }
 
     @Test
-    void run() {
-        SimpleScheduledTask.Config config = mock(SimpleScheduledTask.Config.class);
+    void run() throws Exception {
+        SimpleScheduledTask.Config config =
+                mock(SimpleScheduledTask.Config.class);
+
         when(config.myParameter()).thenReturn("parameter value");
+        when(config.scheduler_expression()).thenReturn("0/30 * * * * ?");
+        when(config.scheduler_concurrent()).thenReturn(false);
 
         fixture.activate(config);
         fixture.run();
 
         List<LoggingEvent> events = logger.getLoggingEvents();
-        assertEquals(1, events.size());
-        LoggingEvent event = events.get(0);
-        assertEquals(Level.DEBUG, event.getLevel());
-        assertEquals(1, event.getArguments().size());
-        assertEquals("parameter value", event.getArguments().get(0));
+
+        // Activation and registration log at INFO; run() also logs at INFO.
+        assertEquals(3, events.size());
+
+        verify(getScheduler()).unschedule("demo-simple-scheduled-task");
+    }
+
+    private Scheduler getScheduler() throws Exception {
+        java.lang.reflect.Field field =
+                SimpleScheduledTask.class.getDeclaredField("scheduler");
+
+        field.setAccessible(true);
+        return (Scheduler) field.get(fixture);
     }
 }

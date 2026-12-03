@@ -1,0 +1,68 @@
+<sly data-sly-use.clientlib="/libs/granite/sightly/templates/clientlib.html"/>
+<sly data-sly-call="${clientlib.all @ categories='demo.carousel'}"/>
+
+<sly data-sly-use.carousel="com.adobe.aem.guides.demo.core.models.CarouselModel"/>
+
+<div class="employee-carousel"
+     data-sly-test="${carousel.employees && carousel.employees.size > 0}"
+     data-autoplay="${carousel.autoplay}"
+     data-autoplay-delay="${carousel.autoplayDelay}"
+     data-pause-on-hover="${carousel.pauseOnHover}"
+     data-pause-on-interaction="${carousel.pauseOnInteraction}"
+     aria-label="${carousel.accessibilityLabel}"
+     role="region"
+     aria-roledescription="carousel">
+
+    <div class="employee-carousel__viewport">
+
+        <div class="employee-carousel__track">
+
+            <sly data-sly-list.employee="${carousel.employees}">
+
+                <div class="employee-carousel__slide">
+
+                    <article class="employee-card">
+
+                        <img class="employee-card__image"
+                             src="${employee.employeeImage}"
+                             alt="${employee.employeeName}"
+                             data-sly-test="${employee.employeeImage}"/>
+
+                        <h3 class="employee-card__name">
+                            ${employee.employeeName}
+                        </h3>
+
+                        <ul class="employee-card__skills"
+                            data-sly-test="${employee.skills}">
+                            <li data-sly-list.skill="${employee.skills}">
+                                ${skill.skill}
+                            </li>
+                        </ul>
+
+                    </article>
+
+                </div>
+
+            </sly>
+
+        </div>
+
+    </div>
+
+    <div class="employee-carousel__controls">
+
+        <button type="button"
+                class="employee-carousel__prev"
+                aria-label="Previous employees">
+            &#10094;
+        </button>
+
+        <button type="button"
+                class="employee-carousel__next"
+                aria-label="Next employees">
+            &#10095;
+        </button>
+
+    </div>
+
+</div>

@@ -1,0 +1,147 @@
+/* Main Sidebar Component */
+.sidebar-component {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    font-family: Arial, sans-serif;
+    color: #202020;
+}
+
+/* Header */
+.sidebar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 15px 25px;
+    background-color: #ffffff;
+    border-bottom: 1px solid #dddddd;
+}
+
+/* Logo */
+.sidebar-logo {
+    display: block;
+    max-width: 160px;
+    max-height: 60px;
+    object-fit: contain;
+}
+
+/* Header Links */
+.header-links {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.header-link-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.header-link-image {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+}
+
+/* Sidebar Navigation */
+.sidebar-navigation {
+    width: 260px;
+    height: auto;
+    min-height: 0;
+    padding: 20px;
+    background-color: #f5f7ff;
+    border-right: 1px solid #dddddd;
+}   
+
+.sidebar-navigation ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.sidebar-navigation-item {
+    margin-bottom: 20px;
+}
+
+.desktop-icon,
+.mobile-icon {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+    vertical-align: middle;
+}
+
+.mobile-icon {
+    display: none;
+}
+
+/* Nested Navigation */
+.sidebar-sub-navigation {
+    margin-top: 10px !important;
+    margin-left: 35px !important;
+}
+
+.sidebar-sub-navigation li {
+    margin-bottom: 12px;
+}
+
+.sidebar-sub-navigation a {
+    color: #2020e0;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.sidebar-sub-navigation a:hover {
+    text-decoration: underline;
+}
+
+/* Region */
+.sidebar-region {
+    padding: 15px 25px;
+    background-color: #ffffff;
+    border-top: 1px solid #dddddd;
+}
+
+/* Tablet and Mobile */
+@media (max-width: 767px) {
+
+    .sidebar-header {
+        padding: 12px 15px;
+        gap: 12px;
+    }
+
+    .sidebar-logo {
+        max-width: 120px;
+        max-height: 45px;
+    }
+
+    .header-links {
+        gap: 12px;
+    }
+
+    .header-link-image {
+        width: 20px;
+        height: 20px;
+    }
+
+    .sidebar-navigation {
+        width: 100%;
+        min-height: auto;
+        padding: 15px;
+        border-right: none;
+    }
+
+    .desktop-icon {
+        display: none;
+    }
+
+    .mobile-icon {
+        display: inline-block;
+    }
+
+    .sidebar-sub-navigation {
+        margin-left: 30px !important;
+    }
+}

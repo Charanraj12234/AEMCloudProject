@@ -1,0 +1,6 @@
+{
+  "scripts": [
+    "create service user demo-page-publish-event-service with forced path system/cq:services/demo",
+    "set principal ACL for demo-page-publish-event-service\n    allow jcr:read,rep:write,crx:replicate on /content/demo\nend"
+  ]
+}

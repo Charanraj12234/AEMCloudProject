@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0" xmlns:granite="http://www.adobe.com/jcr/granite/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:sling="http://sling.apache.org/jcr/sling/1.0"
+    jcr:primaryType="nt:unstructured"
+    jcr:title="header"
+    sling:resourceType="cq/gui/components/authoring/dialog"
+    extraClientlibs="[demo.smartheader.author]">
+    <content
+        jcr:primaryType="nt:unstructured"
+        sling:resourceType="granite/ui/components/coral/foundation/container">
+        <items jcr:primaryType="nt:unstructured">
+            <tabs
+                jcr:primaryType="nt:unstructured"
+                sling:resourceType="granite/ui/components/coral/foundation/tabs">
+                <items jcr:primaryType="nt:unstructured">
+                    <headerTab
+                        jcr:primaryType="nt:unstructured"
+                        jcr:title="Header Details"
+                        sling:resourceType="granite/ui/components/coral/foundation/container">
+                        <items jcr:primaryType="nt:unstructured">
+                            <columns
+                                jcr:primaryType="nt:unstructured"
+                                sling:resourceType="granite/ui/components/coral/foundation/fixedcolumns">
+                                <items jcr:primaryType="nt:unstructured">
+                                    <column
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="granite/ui/components/coral/foundation/container">
+                                        <items jcr:primaryType="nt:unstructured">
+                                            <headerText
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                fieldDescription="Enter the company name or header title."
+                                                fieldLabel="Header Text"
+                                                name="./headerText"
+                                                required="{Boolean}true"/>
+                                            <headerPath
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/form/pathfield"
+                                                fieldDescription="Select the page opened when the header title is clicked."
+                                                fieldLabel="Header Path"
+                                                name="./headerPath"
+                                                required="{Boolean}true"
+                                                rootPath="/content"/>
+                                            <showDates
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                                                fieldDescription="Display each navigation link's date below its text."
+                                                fieldLabel="Show Dates"
+                                                name="./showDates"
+                                                text="Show dates under navigation links"
+                                                uncheckedValue="{Boolean}false"
+                                                value="{Boolean}true"/>
+                                            <navigationLinks
+                                                granite:class="smartheader-multifield"
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/form/multifield"
+                                                composite="{Boolean}true"
+                                                fieldDescription="Add up to 5 navigation links."
+                                                fieldLabel="Navigation Links">
+                                                <field
+                                                    jcr:primaryType="nt:unstructured"
+                                                    sling:resourceType="granite/ui/components/coral/foundation/container"
+                                                    name="./items">
+                                                    <items jcr:primaryType="nt:unstructured">
+                                                        <itemText
+                                                            jcr:primaryType="nt:unstructured"
+                                                            sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                            fieldLabel="Link Text"
+                                                            name="./itemText"
+                                                            required="{Boolean}true"/>
+                                                        <itemPath
+                                                            jcr:primaryType="nt:unstructured"
+                                                            sling:resourceType="granite/ui/components/coral/foundation/form/pathfield"
+                                                            fieldLabel="Link Path"
+                                                            name="./itemPath"
+                                                            required="{Boolean}true"
+                                                            rootPath="/content"/>
+                                                        <itemDate
+                                                            jcr:primaryType="nt:unstructured"
+                                                            sling:resourceType="granite/ui/components/coral/foundation/form/datepicker"
+                                                            displayedFormat="YYYY-MM-DD"
+                                                            fieldLabel="Link Date"
+                                                            name="./itemDate"
+                                                            type="date"
+                                                            valueFormat="YYYY-MM-DD"/>
+                                                    </items>
+                                                </field>
+                                            </navigationLinks>
+                                            <enableHeader
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                                                checked="{Boolean}true"
+                                                fieldDescription="Uncheck to hide the entire header on the frontend."
+                                                fieldLabel="Enable Header"
+                                                name="./enableHeader"
+                                                text="Display Smart Header"
+                                                uncheckedValue="{Boolean}false"
+                                                value="{Boolean}true"/>
+                                        </items>
+                                    </column>
+                                </items>
+                            </columns>
+                        </items>
+                    </headerTab>
+                </items>
+            </tabs>
+        </items>
+    </content>
+</jcr:root>

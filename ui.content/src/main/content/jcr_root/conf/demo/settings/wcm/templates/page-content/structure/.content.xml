@@ -1,10 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<jcr:root xmlns:sling="http://sling.apache.org/jcr/sling/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0"
+<jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0" xmlns:mix="http://www.jcp.org/jcr/mix/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:sling="http://sling.apache.org/jcr/sling/1.0"
     jcr:primaryType="cq:Page">
     <jcr:content
         cq:deviceGroups="[mobile/groups/responsive]"
+        cq:isDelivered="{Boolean}false"
+        cq:lastModified="{Date}2026-10-12T14:45:40.492+05:30"
+        cq:lastModifiedBy="admin"
+        cq:lastReplicated="{Date}2026-11-02T23:49:29.769+05:30"
+        cq:lastReplicated_publish="{Date}2026-11-02T23:49:29.769+05:30"
+        cq:lastReplicatedBy="admin"
+        cq:lastReplicatedBy_publish="admin"
+        cq:lastReplicationAction="Activate"
+        cq:lastReplicationAction_publish="Activate"
         cq:template="/conf/demo/settings/wcm/templates/page-content"
+        jcr:isCheckedOut="{Boolean}true"
+        jcr:mixinTypes="[cq:ReplicationStatus2,mix:versionable]"
         jcr:primaryType="cq:PageContent"
+        jcr:uuid="31a48f1c-0d15-4abc-ac2b-be37429356ba"
         sling:resourceType="demo/components/page">
         <root
             jcr:primaryType="nt:unstructured"
@@ -21,17 +33,27 @@
                 <title
                     jcr:primaryType="nt:unstructured"
                     sling:resourceType="demo/components/title"
-                    editable="{Boolean}true"/>
+                    editable="{Boolean}true">
+                    <cq:responsive jcr:primaryType="nt:unstructured">
+                        <default
+                            jcr:primaryType="nt:unstructured"
+                            offset="0"
+                            width="4"/>
+                    </cq:responsive>
+                </title>
                 <container
                     jcr:primaryType="nt:unstructured"
                     sling:resourceType="demo/components/container"
                     editable="{Boolean}true"
-                    layout="responsiveGrid"/>
+                    layout="responsiveGrid">
+                    <cq:responsive jcr:primaryType="nt:unstructured">
+                        <default
+                            jcr:primaryType="nt:unstructured"
+                            offset="0"
+                            width="10"/>
+                    </cq:responsive>
+                </container>
             </container>
-            <experiencefragment-footer
-                jcr:primaryType="nt:unstructured"
-                sling:resourceType="demo/components/experiencefragment"
-                fragmentVariationPath="/content/experience-fragments/demo/us/en/site/footer/master"/>
         </root>
         <cq:responsive jcr:primaryType="nt:unstructured">
             <breakpoints jcr:primaryType="nt:unstructured">

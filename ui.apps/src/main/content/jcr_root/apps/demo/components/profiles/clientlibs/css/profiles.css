@@ -1,0 +1,8 @@
+.profiles-image {
+    width: 120px;
+    height: 150px;
+    max-width: 120px;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}

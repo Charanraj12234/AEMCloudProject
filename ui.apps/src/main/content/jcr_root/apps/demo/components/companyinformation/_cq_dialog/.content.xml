@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:sling="http://sling.apache.org/jcr/sling/1.0"
+    jcr:primaryType="nt:unstructured"
+    jcr:title="Properties"
+    sling:resourceType="cq/gui/components/authoring/dialog">
+    <content
+        jcr:primaryType="nt:unstructured"
+        sling:resourceType="granite/ui/components/coral/foundation/fixedcolumns">
+        <items jcr:primaryType="nt:unstructured">
+            <tabs
+                jcr:primaryType="nt:unstructured"
+                sling:resourceType="granite/ui/components/coral/foundation/tabs"
+                maximized="{Boolean}true">
+                <items jcr:primaryType="nt:unstructured">
+                    <company
+                        jcr:primaryType="nt:unstructured"
+                        jcr:title="Company Details"
+                        sling:resourceType="granite/ui/components/coral/foundation/container">
+                        <items jcr:primaryType="nt:unstructured">
+                            <companyName
+                                jcr:primaryType="nt:unstructured"
+                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                fieldLabel="Company Name"
+                                name="./companyName"
+                                required="{Boolean}true"/>
+                            <employeeCount
+                                jcr:primaryType="nt:unstructured"
+                                sling:resourceType="granite/ui/components/coral/foundation/form/numberfield"
+                                fieldLabel="Number of Employees"
+                                min="{Long}0"
+                                name="./employeeCount"
+                                step="{Long}1"/>
+                            <softwareCompany
+                                jcr:primaryType="nt:unstructured"
+                                sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                                checked="{Boolean}false"
+                                name="./softwareCompany"
+                                text="Is this a software company?"
+                                uncheckedValue="{Boolean}false"
+                                value="{Boolean}true"/>
+                            <yearEstablished
+                                jcr:primaryType="nt:unstructured"
+                                sling:resourceType="granite/ui/components/coral/foundation/form/select"
+                                fieldLabel="Year Established"
+                                name="./yearEstablished">
+                                <items jcr:primaryType="nt:unstructured">
+                                    <y2001
+                                        jcr:primaryType="nt:unstructured"
+                                        text="2001"
+                                        value="2001"/>
+                                    <y2002
+                                        jcr:primaryType="nt:unstructured"
+                                        text="2002"
+                                        value="2002"/>
+                                    <y2003
+                                        jcr:primaryType="nt:unstructured"
+                                        text="2003"
+                                        value="2003"/>
+                                    <y2004
+                                        jcr:primaryType="nt:unstructured"
+                                        text="2004"
+                                        value="2004"/>
+                                    <y2005
+                                        jcr:primaryType="nt:unstructured"
+                                        text="2005"
+                                        value="2005"/>
+                                    <y2006
+                                        jcr:primaryType="nt:unstructured"
+                                        text="2006"
+                                        value="2006"/>
+                                    <y2007
+                                        jcr:primaryType="nt:unstructured"
+                                        text="2007"
+                                        value="2007"/>
+                                    <y2008
+                                        jcr:primaryType="nt:unstructured"
+                                        text="2008"
+                                        value="2008"/>
+                                    <y2009
+                                        jcr:primaryType="nt:unstructured"
+                                        text="2009"
+                                        value="2009"/>
+                                    <y2010
+                                        jcr:primaryType="nt:unstructured"
+                                        text="2010"
+                                        value="2010"/>
+                                    <y2011
+                                        jcr:primaryType="nt:unstructured"
+                                        text="2011"
+                                        value="2011"/>
+                                    <y2012
+                                        jcr:primaryType="nt:unstructured"
+                                        text="2012"
+                                        value="2012"/>
+                                    <y2013
+                                        jcr:primaryType="nt:unstructured"
+                                        text="2013"
+                                        value="2013"/>
+                                    <y2014
+                                        jcr:primaryType="nt:unstructured"
+                                        text="2014"
+                                        value="2014"/>
+                                    <y2015
+                                        jcr:primaryType="nt:unstructured"
+                                        text="2015"
+                                        value="2015"/>
+                                    <y2016
+                                        jcr:primaryType="nt:unstructured"
+                                        text="2016"
+                                        value="2016"/>
+                                    <y2017
+                                        jcr:primaryType="nt:unstructured"
+                                        text="2017"
+                                        value="2017"/>
+                                    <y2018
+                                        jcr:primaryType="nt:unstructured"
+                                        text="2018"
+                                        value="2018"/>
+                                    <y2019
+                                        jcr:primaryType="nt:unstructured"
+                                        text="2019"
+                                        value="2019"/>
+                                    <y2020
+                                        jcr:primaryType="nt:unstructured"
+                                        text="2020"
+                                        value="2020"/>
+                                    <y2021
+                                        jcr:primaryType="nt:unstructured"
+                                        text="2021"
+                                        value="2021"/>
+                                </items>
+                            </yearEstablished>
+                            <companyPath
+                                jcr:primaryType="nt:unstructured"
+                                sling:resourceType="granite/ui/components/coral/foundation/form/pathfield"
+                                fieldLabel="Company Page or Asset Path"
+                                name="./companyPath"
+                                rootPath="/content"/>
+                            <companyColor
+                                jcr:primaryType="nt:unstructured"
+                                sling:resourceType="granite/ui/components/coral/foundation/form/colorfield"
+                                fieldLabel="Company Color"
+                                name="./companyColor"
+                                value="#FF0000"/>
+                            <validThrough
+                                jcr:primaryType="nt:unstructured"
+                                sling:resourceType="granite/ui/components/coral/foundation/form/datepicker"
+                                fieldLabel="Information Valid Through"
+                                name="./validThrough"
+                                type="date"/>
+                            <employeeTab
+                                jcr:primaryType="nt:unstructured"
+                                jcr:title="Employees"
+                                sling:resourceType="granite/ui/components/coral/foundation/container">
+                                <items jcr:primaryType="nt:unstructured">
+                                    <employees
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="granite/ui/components/coral/foundation/form/multifield"
+                                        composite="{Boolean}true"
+                                        fieldLabel="Employee Details">
+                                        <field
+                                            jcr:primaryType="nt:unstructured"
+                                            sling:resourceType="granite/ui/components/coral/foundation/container"
+                                            name="./employees">
+                                            <items jcr:primaryType="nt:unstructured">
+                                                <employeeName
+                                                    jcr:primaryType="nt:unstructured"
+                                                    sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                    fieldLabel="Employee Name"
+                                                    name="employeeName"
+                                                    required="{Boolean}true"/>
+                                                <designation
+                                                    jcr:primaryType="nt:unstructured"
+                                                    sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                    fieldLabel="Designation"
+                                                    name="designation"/>
+                                                <skills
+                                                    jcr:primaryType="nt:unstructured"
+                                                    sling:resourceType="granite/ui/components/coral/foundation/form/multifield"
+                                                    composite="{Boolean}false"
+                                                    fieldLabel="Employee Skills">
+                                                    <field
+                                                        jcr:primaryType="nt:unstructured"
+                                                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                        fieldLabel="Skill"
+                                                        name="skills"/>
+                                                </skills>
+                                            </items>
+                                        </field>
+                                    </employees>
+                                </items>
+                            </employeeTab>
+                        </items>
+                    </company>
+                </items>
+            </tabs>
+        </items>
+    </content>
+    <text
+        jcr:primaryType="nt:unstructured"
+        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+        fieldLabel="Name"
+        name="./text"/>
+</jcr:root>

@@ -1,0 +1,46 @@
+<sly data-sly-use.header="com.adobe.aem.guides.demo.core.models.SmartHeaderModel"
+     data-sly-use.clientlib="/libs/granite/sightly/templates/clientlib.html">
+
+    <sly data-sly-call="${clientlib.all @ categories='demo.smartheader'}"/>
+
+</sly>
+
+<sly data-sly-test="${header.enableHeader}">
+    <nav class="cmp-smart-header"
+         data-smart-header
+         aria-label="Main navigation">
+         <!--/* we use this <nav> that we are telling the browser that it is navigable instead of div */-->
+
+        <div class="cmp-smart-header__brand">
+            <a class="cmp-smart-header__title"
+               href="${header.headerPath @ context='uri'}">
+                 ${header.headerText}
+            </a>
+        </div>
+
+        <div class="cmp-smart-header__navigation">
+            <ul class="cmp-smart-header__list"
+                data-sly-list.item="${header.navigationItems}">
+
+                <li class="cmp-smart-header__item">
+                    <a class="cmp-smart-header__link"
+                       href="${item.itemPath @ context='uri'}">
+
+                        <span>${item.itemText}</span>
+
+                        <time class="cmp-smart-header__date"
+                              data-sly-test="${header.showDates && item.itemDate}"
+                              datetime="${item.itemDate @ context='attribute'}">
+                            ${item.itemDate}
+                        </time>
+                                 <!--/* we use this && checks the both showdates enabled or not and the itemDate is there or not  if yes it exe */-->
+
+
+                    </a>
+                </li>
+
+            </ul>
+        </div>
+
+    </nav>
+</sly>

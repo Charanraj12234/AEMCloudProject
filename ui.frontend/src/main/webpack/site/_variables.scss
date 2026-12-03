@@ -1,28 +1,20 @@
-
 //== Font
 
-$font-family:           "Helvetica Neue", Helvetica, Arial, sans-serif;
-$font-size:             16px;
-$font-height:           1.5;
+$font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+$font-size: 16px;
+$font-height: 1.5;
 
 //== Color
-// Main colors
-$color-primary:       #1683FF;
-$color-secondary:     #6C4DFF;
-$color-accent:        #39D98A;
 
-// Normal mode
-$color-foreground:      #202020;
-$color-background:      #ECECEC;
-$color-link:            $color-primary;
+$color-primary: #1683FF;
+$color-secondary: #6C4DFF;
+$color-accent: #39D98A;
 
-// // Dark mode
-// $color-foreground-dark: invert($color-foreground);
-// $color-background-dark: invert($color-background);
-// $color-link-dark:       invert($color-link);
+$color-foreground: #202020;
+$color-background: #FFFFFF;
+$color-link: $color-primary;
 
-
-// Dark theme
-$color-foreground-dark: #F5F7FF;
-$color-background-dark: #0B1220;
-$color-link-dark:       $color-primary;
+// Keep system dark-mode overrides readable while the site uses a light theme.
+$color-foreground-dark: $color-foreground;
+$color-background-dark: $color-background;
+$color-link-dark: $color-link;

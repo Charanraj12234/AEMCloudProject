@@ -1,0 +1,15 @@
+<sly data-sly-use.clientlib="/libs/granite/sightly/templates/clientlib.html"
+     data-sly-call="${clientlib.css @ categories='aem-guides-demo.profiles'}"/>
+<div class="profiles-component"
+     data-sly-test="${properties.name || properties.imagePath}">
+
+    <h2 data-sly-test="${properties.name}">
+        ${properties.name}
+    </h2>
+
+    <img
+        data-sly-test="${properties.imagePath}"
+        src="${properties.imagePath @ context='uri'}"
+        alt="${properties.name}"
+        class="profiles-image"/>
+</div>

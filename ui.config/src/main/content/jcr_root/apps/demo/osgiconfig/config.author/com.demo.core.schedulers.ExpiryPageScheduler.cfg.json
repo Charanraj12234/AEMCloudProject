@@ -1,0 +1,6 @@
+{
+  "cron.expression": "0 0/3 * * * ?",
+  "content.root": "/content",
+  "window.minutes": 5,
+  "enabled": true
+}

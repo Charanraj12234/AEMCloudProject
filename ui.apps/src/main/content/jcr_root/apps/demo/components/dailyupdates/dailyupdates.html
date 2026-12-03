@@ -1,0 +1,153 @@
+<sly data-sly-use.clientlib="/libs/granite/sightly/templates/clientlib.html">
+</sly>
+
+<sly data-sly-call="${clientlib.css @ categories='demo.dailyupdates'}">
+</sly>
+
+<sly data-sly-call="${clientlib.js @ categories='demo.dailyupdates'}">
+</sly>
+
+<sly data-sly-use.dailyUpdates="com.adobe.aem.guides.demo.core.models.DailyUpdatesModel">
+</sly>
+
+<div class="daily-updates">
+
+    <!-- Component Heading -->
+    <div class="daily-updates__header"
+         data-sly-test="${dailyUpdates.heading || dailyUpdates.description}">
+
+        <h2 data-sly-test="${dailyUpdates.heading}">
+            ${dailyUpdates.heading}
+        </h2>
+
+        <div class="daily-updates__header-description"
+             data-sly-test="${dailyUpdates.description}">
+            ${dailyUpdates.description @ context='html'}
+        </div>
+
+    </div>
+
+    <!-- Initial Cards Grid -->
+    <div class="daily-updates__cards
+         ${dailyUpdates.promoLayout ? 'daily-updates__cards--with-promo' : 'daily-updates__cards--without-promo'}"
+         data-sly-test="${dailyUpdates.initialCards && dailyUpdates.initialCards.size > 0}">
+
+        <!-- Promo Card -->
+        <article class="daily-updates__promo"
+                 data-sly-test="${dailyUpdates.promoLayout}">
+
+            <img src="${dailyUpdates.promoImage}"
+                 alt="${dailyUpdates.promoTitle}"
+                 data-sly-test="${dailyUpdates.promoImage}" />
+
+            <h3 data-sly-test="${dailyUpdates.promoTitle}">
+                ${dailyUpdates.promoTitle}
+            </h3>
+
+            <div class="daily-updates__promo-description"
+                 data-sly-test="${dailyUpdates.promoDescription}">
+                ${dailyUpdates.promoDescription @ context='html'}
+            </div>
+
+        </article>
+
+        <!-- Initial Content Fragment Cards -->
+        <sly data-sly-list.card="${dailyUpdates.initialCards}">
+
+            <article class="daily-updates__card">
+
+                <img src="${card.image}"
+                     alt="${card.title}"
+                     data-sly-test="${card.image}" />
+
+                <p class="daily-updates__category"
+                   data-sly-test="${card.category}">
+                    ${card.category}
+                </p>
+
+                <h3 data-sly-test="${card.title}">
+                    ${card.title}
+                </h3>
+
+                <div class="daily-updates__description"
+                     data-sly-test="${card.description}">
+                    ${card.description @ context='html'}
+                </div>
+
+                <p class="daily-updates__date"
+                   data-sly-test="${card.publishDate}">
+                    ${card.publishDate}
+                </p>
+
+                <a href="${card.cardLink}"
+                   data-sly-test="${card.cardLink}">
+                    Read More
+                </a>
+
+            </article>
+
+        </sly>
+
+    </div>
+
+    <!-- Hidden Remaining Cards -->
+    <div class="daily-updates__cards"
+         data-sly-test="${dailyUpdates.hasMoreCards}">
+
+        <sly data-sly-list.card="${dailyUpdates.remainingCards}">
+
+            <article class="daily-updates__card daily-updates__card--hidden">
+
+                <img src="${card.image}"
+                     alt="${card.title}"
+                     data-sly-test="${card.image}" />
+
+                <p class="daily-updates__category"
+                   data-sly-test="${card.category}">
+                    ${card.category}
+                </p>
+
+                <h3 data-sly-test="${card.title}">
+                    ${card.title}
+                </h3>
+
+                <div class="daily-updates__description"
+                     data-sly-test="${card.description}">
+                    ${card.description @ context='html'}
+                </div>
+
+                <p class="daily-updates__date"
+                   data-sly-test="${card.publishDate}">
+                    ${card.publishDate}
+                </p>
+
+                <a href="${card.cardLink}"
+                   data-sly-test="${card.cardLink}">
+                    Read More
+                </a>
+
+            </article>
+
+        </sly>
+
+    </div>
+
+    <!-- Show More Button -->
+    <div class="daily-updates__actions"
+         data-sly-test="${dailyUpdates.hasMoreCards}">
+
+        <button
+                type="button"
+                class="daily-updates__show-more">
+            Show More
+        </button>
+
+    </div>
+
+    <!-- Empty State -->
+    <p class="daily-updates__empty"
+       data-sly-test="${!dailyUpdates.initialCards || dailyUpdates.initialCards.size == 0}">
+        No Daily Updates Content Fragments found.
+    </p>
+
+</div>

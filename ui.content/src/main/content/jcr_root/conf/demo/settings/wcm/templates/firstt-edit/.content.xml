@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0"
+    jcr:primaryType="cq:Template">
+    <jcr:content
+        cq:lastModified="{Date}2026-10-23T16:03:18.511+05:30"
+        cq:lastModifiedBy="admin"
+        cq:templateType="/conf/demo/settings/wcm/template-types/template1"
+        jcr:primaryType="cq:PageContent"
+        jcr:title="Firstt Edit"
+        status="enabled"/>
+</jcr:root>

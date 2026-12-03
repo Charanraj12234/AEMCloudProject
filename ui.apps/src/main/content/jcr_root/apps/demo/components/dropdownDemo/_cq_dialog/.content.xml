@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0" xmlns:granite="http://www.adobe.com/jcr/granite/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:sling="http://sling.apache.org/jcr/sling/1.0"
+    jcr:primaryType="nt:unstructured"
+    jcr:title="Dropdown Demo"
+    sling:resourceType="cq/gui/components/authoring/dialog">
+    <content
+        jcr:primaryType="nt:unstructured"
+        sling:resourceType="granite/ui/components/coral/foundation/container">
+        <items jcr:primaryType="nt:unstructured">
+            <selectedOption
+                granite:class="cq-dialog-dropdown-showhide"
+                jcr:primaryType="nt:unstructured"
+                sling:resourceType="granite/ui/components/coral/foundation/form/select"
+                fieldLabel="Select Option"
+                name="./selectedOption">
+                <granite:data
+                    jcr:primaryType="nt:unstructured"
+                    cq-dialog-dropdown-showhide-target=".dropdown-demo-option-group"/>
+                <items jcr:primaryType="nt:unstructured">
+                    <option1
+                        jcr:primaryType="nt:unstructured"
+                        text="Option 1"
+                        value="option1"/>
+                    <option2
+                        jcr:primaryType="nt:unstructured"
+                        text="Option 2"
+                        value="option2"/>
+                </items>
+            </selectedOption>
+            <option1Fields
+                granite:class="hide dropdown-demo-option-group"
+                jcr:primaryType="nt:unstructured"
+                sling:resourceType="granite/ui/components/coral/foundation/container">
+                <granite:data
+                    jcr:primaryType="nt:unstructured"
+                    showhidetargetvalue="option1"/>
+                <items jcr:primaryType="nt:unstructured">
+                    <companyName
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldLabel="Company Name"
+                        name="./companyName"/>
+                    <joiningDate
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/datepicker"
+                        fieldLabel="Joining Date"
+                        name="./joiningDate"/>
+                </items>
+            </option1Fields>
+            <option2Fields
+                granite:class="hide dropdown-demo-option-group"
+                jcr:primaryType="nt:unstructured"
+                sling:resourceType="granite/ui/components/coral/foundation/container">
+                <granite:data
+                    jcr:primaryType="nt:unstructured"
+                    showhidetargetvalue="option2"/>
+                <items jcr:primaryType="nt:unstructured">
+                    <designation
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldLabel="Designation"
+                        name="./designation"/>
+                    <location
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldLabel="Location"
+                        name="./location"/>
+                </items>
+            </option2Fields>
+        </items>
+    </content>
+</jcr:root>

@@ -1,0 +1,5 @@
+{
+  "user.mapping": [
+    "aem-guides-demo.core:page-created-workflow-service=[demo-page-created-workflow-service]"
+  ]
+}

@@ -15,15 +15,15 @@
 }
 
 .cmp-helloworld__title {
-    color: $color-foreground-dark;
+    color: $color-foreground;
     font-size: 1.4rem;
     font-weight: 600;
     margin: 0 0 12px;
 }
 
 .cmp-helloworld__item {
-    background: #16233B;
-    border: 1px solid #2D4A73;
+    background: #F5F7FA;
+    border: 1px solid #D7DEE8;
     border-radius: 12px;
     padding: 24px;
     margin-bottom: 20px;
@@ -31,11 +31,11 @@
 
 .cmp-helloworld__item-label {
     margin-bottom: 0;
-    color: $color-foreground-dark;
+    color: $color-foreground;
     font-weight: 600;
 }
 
 .cmp-helloworld__item-output {
     margin-top: 8px;
-    color: #C7D2E5;
+    color: #4B5563;
 }

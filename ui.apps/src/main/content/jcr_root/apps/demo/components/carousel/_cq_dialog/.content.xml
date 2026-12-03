@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root
+    xmlns:jcr="http://www.jcp.org/jcr/1.0"
+    xmlns:nt="http://www.jcp.org/jcr/nt/1.0"
+    xmlns:sling="http://sling.apache.org/jcr/sling/1.0"
+    jcr:primaryType="nt:unstructured"
+    jcr:title="Employee Carousel"
+    sling:resourceType="cq/gui/components/authoring/dialog">
+
+    <content
+        jcr:primaryType="nt:unstructured"
+        sling:resourceType="granite/ui/components/coral/foundation/container">
+
+        <items jcr:primaryType="nt:unstructured">
+            <tabs
+                jcr:primaryType="nt:unstructured"
+                sling:resourceType="granite/ui/components/coral/foundation/tabs">
+                <items jcr:primaryType="nt:unstructured">
+
+                    <!-- TAB 1: EMPLOYEE INFORMATION -->
+                    <employeeTab
+                        jcr:primaryType="nt:unstructured"
+                        jcr:title="Employee"
+                        sling:resourceType="granite/ui/components/coral/foundation/container">
+
+                        <items jcr:primaryType="nt:unstructured">
+
+                            <employees
+                                jcr:primaryType="nt:unstructured"
+                                sling:resourceType="granite/ui/components/coral/foundation/form/multifield"
+                                fieldLabel="Employee Details"
+                                composite="{Boolean}true">
+
+                                <field
+                                    jcr:primaryType="nt:unstructured"
+                                    sling:resourceType="granite/ui/components/coral/foundation/container"
+                                    name="./employees">
+
+                                    <items jcr:primaryType="nt:unstructured">
+
+                                        <employeeName
+                                            jcr:primaryType="nt:unstructured"
+                                            sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                            fieldLabel="Employee Name"
+                                            name="./employeeName"
+                                            required="{Boolean}true"/>
+
+                                        <employeeImage
+                                            jcr:primaryType="nt:unstructured"
+                                            sling:resourceType="granite/ui/components/coral/foundation/form/pathfield"
+                                            fieldLabel="Employee Image"
+                                            name="./employeeImage"
+                                            rootPath="/content/dam"/>
+
+                                        <skills
+                                            jcr:primaryType="nt:unstructured"
+                                            sling:resourceType="granite/ui/components/coral/foundation/form/multifield"
+                                            fieldLabel="Employee Skills"
+                                            composite="{Boolean}true">
+
+                                            <field
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/container"
+                                                name="./skills">
+
+                                                <items jcr:primaryType="nt:unstructured">
+
+                                                    <skill
+                                                        jcr:primaryType="nt:unstructured"
+                                                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                        fieldLabel="Skill"
+                                                        name="./skill"/>
+
+                                                </items>
+                                            </field>
+                                        </skills>
+
+                                    </items>
+                                </field>
+                            </employees>
+
+                        </items>
+                    </employeeTab>
+
+                    <!-- TAB 2: CAROUSEL CONFIGURATION -->
+                    <carouselTab
+                        jcr:primaryType="nt:unstructured"
+                        jcr:title="Carousel Components"
+                        sling:resourceType="granite/ui/components/coral/foundation/container">
+
+                        <items jcr:primaryType="nt:unstructured">
+
+                            <accessibilityLabel
+                                jcr:primaryType="nt:unstructured"
+                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                fieldLabel="Accessibility Label"
+                                name="./accessibilityLabel"/>
+
+                            <autoplay
+                                jcr:primaryType="nt:unstructured"
+                                sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                                text="Enable Autoplay"
+                                name="./autoplay"
+                                value="true"
+                                uncheckedValue="false"/>
+
+                            <autoplayDelay
+                                jcr:primaryType="nt:unstructured"
+                                sling:resourceType="granite/ui/components/coral/foundation/form/numberfield"
+                                fieldLabel="Autoplay Delay (milliseconds)"
+                                name="./autoplayDelay"
+                                min="1000"
+                                value="5000"/>
+
+                            <pauseOnHover
+                                jcr:primaryType="nt:unstructured"
+                                sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                                text="Pause on Hover"
+                                name="./pauseOnHover"
+                                value="true"
+                                uncheckedValue="false"/>
+
+                            <pauseOnInteraction
+                                jcr:primaryType="nt:unstructured"
+                                sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                                text="Pause on User Interaction"
+                                name="./pauseOnInteraction"
+                                value="true"
+                                uncheckedValue="false"/>
+
+                        </items>
+                    </carouselTab>
+                </items>
+            </tabs>
+        </items>
+    </content>
+</jcr:root>
