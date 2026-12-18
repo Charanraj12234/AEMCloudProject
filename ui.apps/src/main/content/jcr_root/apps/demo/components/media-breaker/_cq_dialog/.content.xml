@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:sling="http://sling.apache.org/jcr/sling/1.0"
+          xmlns:granite="http://www.adobe.com/jcr/granite/1.0"
+          xmlns:cq="http://www.day.com/jcr/cq/1.0"
+          xmlns:jcr="http://www.jcp.org/jcr/1.0"
+          xmlns:nt="http://www.jcp.org/jcr/nt/1.0"
+          jcr:primaryType="nt:unstructured"
+          jcr:title="Media Breaker"
+          sling:resourceType="cq/gui/components/authoring/dialog">
+    <content
+        jcr:primaryType="nt:unstructured"
+        sling:resourceType="granite/ui/components/coral/foundation/container">
+        <items jcr:primaryType="nt:unstructured">
+            <tabs
+                jcr:primaryType="nt:unstructured"
+                sling:resourceType="granite/ui/components/coral/foundation/tabs"
+                maximized="{Boolean}true">
+                <items jcr:primaryType="nt:unstructured">
+                    <configuration
+                        jcr:primaryType="nt:unstructured"
+                        jcr:title="Configuration"
+                        sling:resourceType="granite/ui/components/coral/foundation/container"
+                        margin="{Boolean}true">
+                        <items jcr:primaryType="nt:unstructured">
+                            <columns
+                                jcr:primaryType="nt:unstructured"
+                                sling:resourceType="granite/ui/components/coral/foundation/fixedcolumns"
+                                margin="{Boolean}true">
+                                <items jcr:primaryType="nt:unstructured">
+                                    <column
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="granite/ui/components/coral/foundation/container">
+                                        <items jcr:primaryType="nt:unstructured">
+
+                                            <!-- 1. Layout Selector (First Field) -->
+                                            <layout
+                                                granite:class="cq-dialog-dropdown-showhide"
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/form/select"
+                                                fieldLabel="Layout Selector"
+                                                name="./layout"
+                                                required="{Boolean}true">
+                                                <granite:data
+                                                    jcr:primaryType="nt:unstructured"
+                                                    cq-dialog-dropdown-showhide-target=".media-breaker-layout-target"/>
+                                                <items jcr:primaryType="nt:unstructured">
+                                                    <select
+                                                        jcr:primaryType="nt:unstructured"
+                                                        text="Select a layout..."
+                                                        value=""/>
+                                                    <singleSideBySide
+                                                        jcr:primaryType="nt:unstructured"
+                                                        text="Single Media Side by Side"
+                                                        value="single-side-by-side"/>
+                                                    <singleStacked
+                                                        jcr:primaryType="nt:unstructured"
+                                                        text="Single Media Stacked"
+                                                        value="single-stacked"/>
+                                                    <singleInline
+                                                        jcr:primaryType="nt:unstructured"
+                                                        text="Single Image"
+                                                        value="single-inline"/>
+                                                    <singleGated
+                                                        jcr:primaryType="nt:unstructured"
+                                                        text="1 Image - Gated"
+                                                        value="single-gated"/>
+                                                    <twoImages
+                                                        jcr:primaryType="nt:unstructured"
+                                                        text="Two Images"
+                                                        value="two-images"/>
+                                                    <gridLargeLeft
+                                                        jcr:primaryType="nt:unstructured"
+                                                        text="Image Grid - Large Image Left"
+                                                        value="grid-large-left"/>
+                                                    <gridLargeRight
+                                                        jcr:primaryType="nt:unstructured"
+                                                        text="Image Grid - Large Image Right"
+                                                        value="grid-large-right"/>
+                                                </items>
+                                            </layout>
+
+                                            <!-- 2. Single Media Fields (Image or Video from DAM) -->
+                                            <singleMediaGroup
+                                                granite:class="hide media-breaker-layout-target"
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/container">
+                                                <granite:data
+                                                    jcr:primaryType="nt:unstructured"
+                                                    showhidetargetvalue="single-side-by-side,single-stacked,single-inline,single-gated"/>
+                                                <items jcr:primaryType="nt:unstructured">
+                                                    <singleMediaPath
+                                                        jcr:primaryType="nt:unstructured"
+                                                        sling:resourceType="granite/ui/components/coral/foundation/form/pathfield"
+                                                        fieldLabel="Media Asset (Image or Video)"
+                                                        name="./singleMediaPath"
+                                                        rootPath="/content/dam"/>
+                                                    <caption
+                                                        jcr:primaryType="nt:unstructured"
+                                                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                        fieldLabel="Caption / Description"
+                                                        name="./caption"/>
+                                                </items>
+                                            </singleMediaGroup>
+
+                                            <!-- 3. Multi-Image Fields (Two Images / Grids) -->
+                                            <multiMediaGroup
+                                                granite:class="hide media-breaker-layout-target"
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/container">
+                                                <granite:data
+                                                    jcr:primaryType="nt:unstructured"
+                                                    showhidetargetvalue="two-images,grid-large-left,grid-large-right"/>
+                                                <items jcr:primaryType="nt:unstructured">
+                                                    <mediaItems
+                                                        jcr:primaryType="nt:unstructured"
+                                                        sling:resourceType="granite/ui/components/coral/foundation/form/multifield"
+                                                        composite="{Boolean}true"
+                                                        fieldLabel="Images">
+                                                        <field
+                                                            jcr:primaryType="nt:unstructured"
+                                                            sling:resourceType="granite/ui/components/coral/foundation/container"
+                                                            name="./mediaItems">
+                                                            <items jcr:primaryType="nt:unstructured">
+                                                                <imagePath
+                                                                    jcr:primaryType="nt:unstructured"
+                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/pathfield"
+                                                                    fieldLabel="Image Asset"
+                                                                    name="./imagePath"
+                                                                    rootPath="/content/dam"/>
+                                                                <altText
+                                                                    jcr:primaryType="nt:unstructured"
+                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                    fieldLabel="Alt Text"
+                                                                    name="./altText"/>
+                                                            </items>
+                                                        </field>
+                                                    </mediaItems>
+                                                </items>
+                                            </multiMediaGroup>
+
+                                            <!-- 4. Divider Checkboxes -->
+                                            <topDivider
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                                                name="./topDivider"
+                                                text="Enable Top Divider"
+                                                uncheckedValue="{Boolean}false"
+                                                value="{Boolean}true"/>
+                                            <bottomDivider
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                                                name="./bottomDivider"
+                                                text="Enable Bottom Divider"
+                                                uncheckedValue="{Boolean}false"
+                                                value="{Boolean}true"/>
+
+                                        </items>
+                                    </column>
+                                </items>
+                            </columns>
+                        </items>
+                    </configuration>
+                </items>
+            </tabs>
+        </items>
+    </content>
+</jcr:root>

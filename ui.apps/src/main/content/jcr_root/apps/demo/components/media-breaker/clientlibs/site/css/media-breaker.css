@@ -1,0 +1,168 @@
+/* Base Wrapper */
+.cmp-media-breaker {
+    position: relative;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.cmp-media-breaker__asset {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+}
+
+/* Optional Dividers & Padding */
+.cmp-media-breaker--divider-top {
+    border-top: 1px solid #d9d9d9;
+    padding-top: 32px;
+}
+
+.cmp-media-breaker--divider-bottom {
+    border-bottom: 1px solid #d9d9d9;
+    padding-bottom: 32px;
+}
+
+/* Alignment Modes (Style System & Forced Full-Width) */
+.cmp-media-breaker--full-width {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+}
+
+.cmp-media-breaker--inline {
+    width: 100%;
+    max-width: 840px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Single Media Layouts */
+.cmp-media-breaker__media-wrapper {
+    position: relative;
+}
+
+.cmp-media-breaker--single-side-by-side .cmp-media-breaker__single {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 24px;
+    align-items: center;
+}
+
+.cmp-media-breaker--single-stacked .cmp-media-breaker__single,
+.cmp-media-breaker--single-inline .cmp-media-breaker__single,
+.cmp-media-breaker--single-gated .cmp-media-breaker__single {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* Play Button & Video Badge */
+.cmp-media-breaker__play-btn {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(0, 0, 0, 0.7);
+    color: #fff;
+    font-size: 24px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cmp-media-breaker__video-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.cmp-media-breaker__video-label {
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.cmp-media-breaker__video-time {
+    color: #666;
+    font-weight: 400;
+}
+
+/* Multi-Image & Grid Layouts */
+.cmp-media-breaker__grid-item {
+    margin: 0;
+}
+
+.cmp-media-breaker--two-images .cmp-media-breaker__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+}
+
+.cmp-media-breaker--grid-large-left .cmp-media-breaker__grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 24px;
+}
+
+.cmp-media-breaker--grid-large-left .cmp-media-breaker__grid-item:first-child {
+    grid-row: span 2;
+}
+
+.cmp-media-breaker--grid-large-right .cmp-media-breaker__grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 24px;
+}
+
+.cmp-media-breaker--grid-large-right .cmp-media-breaker__grid-item:last-child {
+    grid-row: span 2;
+}
+
+/* Video Modal */
+.cmp-media-breaker__modal[hidden] {
+    display: none;
+}
+
+.cmp-media-breaker__modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cmp-media-breaker__modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.75);
+}
+
+.cmp-media-breaker__modal-content {
+    position: relative;
+    z-index: 1001;
+    width: 90%;
+    max-width: 960px;
+    background: #000;
+    padding: 16px;
+    border-radius: 4px;
+}
+
+.cmp-media-breaker__modal-close {
+    position: absolute;
+    top: -36px;
+    right: 0;
+    background: transparent;
+    border: none;
+    color: #fff;
+    font-size: 28px;
+    cursor: pointer;
+}
