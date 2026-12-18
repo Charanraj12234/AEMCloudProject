@@ -1,0 +1,75 @@
+<sly data-sly-use.model="com.adobe.aem.guides.demo.core.models.MediaBreakerModel"/>
+    
+<!-- Placeholder for authors when no layout is selected yet -->
+<div data-sly-test="${wcmmode.edit && !model.layout}"
+     class="cq-placeholder"
+     data-emptytext="Media Breaker - Configure Layout">
+</div>
+
+<section data-sly-test="${model.layout}"
+         class="cmp-media-breaker cmp-media-breaker--${model.layout}
+                ${!model.articlePage ? 'cmp-media-breaker--full-width' : ''}
+                ${model.topDivider ? 'cmp-media-breaker--divider-top' : ''}
+                ${model.bottomDivider ? 'cmp-media-breaker--divider-bottom' : ''}">
+
+    <!-- 1. SINGLE MEDIA VARIATIONS (Image or Video) -->
+    <div data-sly-test="${model.singleMediaPath}" class="cmp-media-breaker__single">
+        <div class="cmp-media-breaker__media-wrapper">
+            <img src="${model.singleMediaPath}"
+                 alt="${model.caption}"
+                 class="cmp-media-breaker__asset"/>
+
+            <!-- Play Button Overlay (Shown only for Video assets) -->
+            <button data-sly-test="${model.video}"
+                    type="button"
+                    class="cmp-media-breaker__play-btn"
+                    aria-label="Play Video"
+                    data-video-src="${model.singleMediaPath}">
+                &#9658;
+            </button>
+        </div>
+
+        <div class="cmp-media-breaker__meta">
+            <!-- Conditional "Video" label + timestamp; empty for images -->
+            <div data-sly-test="${model.video}" class="cmp-media-breaker__video-badge">
+                <span class="cmp-media-breaker__video-label">Video</span>
+                <span data-sly-test="${model.videoDuration}"
+                      class="cmp-media-breaker__video-time">${model.videoDuration}</span>
+            </div>
+
+            <p data-sly-test="${model.caption}" class="cmp-media-breaker__caption">
+                ${model.caption}
+            </p>
+        </div>
+    </div>
+
+    <!-- 2. MULTI-IMAGE / GRID VARIATIONS -->
+    <div data-sly-test="${model.mediaItems.size > 0}" class="cmp-media-breaker__grid">
+        <sly data-sly-list.item="${model.mediaItems}">
+            <figure class="cmp-media-breaker__grid-item">
+                <img src="${item.imagePath}"
+                     alt="${item.altText}"
+                     class="cmp-media-breaker__asset"/>
+            </figure>
+        </sly>
+    </div>
+
+    <!-- 3. VIDEO PLAYER MODAL (Only rendered when asset is a video) -->
+    <div data-sly-test="${model.video}"
+         class="cmp-media-breaker__modal"
+         role="dialog"
+         aria-modal="true"
+         hidden>
+        <div class="cmp-media-breaker__modal-backdrop"></div>
+        <div class="cmp-media-breaker__modal-content">
+            <button type="button"
+                    class="cmp-media-breaker__modal-close"
+                    aria-label="Close Video">&times;</button>
+            <!-- Update resourceType to your project's actual Video Player component path -->
+            <div class="cmp-media-breaker__player-container"
+                 data-sly-resource="${'videoplayer' @ resourceType='demo/components/content/videoplayer'}">
+            </div>
+        </div>
+    </div>
+
+</section>
